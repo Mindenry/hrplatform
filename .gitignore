@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules
+dist
+logs
+coverage
+*.log
+.DS_Store
+
+# แต่ละแอปมี repo และ remote ของตัวเอง
+hrplatformbackend/
+hrmobile/
+people-harmony/
