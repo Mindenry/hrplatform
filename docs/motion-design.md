@@ -52,14 +52,47 @@ Mobile mirrors the same values in `src/utils/motion.ts`.
 - Leave type cards use native press feedback.
 - Modals keep fade presentation, which avoids competing with the native stack.
 
-## 6. Reduced motion
+## 6. Workflow-specific motion
+
+### Attendance
+
+- Date change fades the stats strip with `.page-enter` while the table stays mounted, so list context and scroll position are preserved.
+- Exception queue items are real buttons with 150ms background feedback and a 0.995 press scale. Selecting one opens the existing detail dialog, which uses the shared dialog timing.
+- Rows are not animated when the dataset refreshes.
+
+### Payroll
+
+- A four-step run indicator communicates the real backend state: calculate, review, approve, pay.
+- The progress line animates width over 500ms between steps.
+- Counts are derived from actual payroll statuses; no step is advanced by a timer or a simulated operation.
+- Selecting an employee opens a payroll sheet with earnings, deductions, status and the next allowed action.
+- Approve and pay actions update the sheet status and the step indicator after the API succeeds.
+- Financial amounts are never count-up animated and never pass through intermediate values.
+
+### Expense review
+
+- Expense rows are selectable and open the existing review dialog; action buttons stop propagation so review is not opened twice.
+- Receipt preview and approval dialogs inherit the shared dialog fade and scale.
+- Approval and rejection still use the existing confirmation path.
+
+## 7. Haptic feedback
+
+`expo-haptics` 15.0.8 is installed with Expo SDK 54 through `expo install`, confirming version compatibility.
+
+- Light impact: clock-in button, selected row actions.
+- Success notification: confirmed clock-in, leave submission, OT submission, expense submission, login, approval.
+- Error notification: failed clock-in, failed submissions, failed approval.
+- Haptics are skipped when the system reports reduce motion enabled.
+- No haptics run for decorative taps or passive navigation.
+
+## 8. Reduced motion
 
 - Web: all animations and transitions collapse to 0.01ms under `prefers-reduced-motion: reduce`.
 - Mobile: `FadeIn` shows content immediately and skips transforms when reduce motion is enabled.
 - Animated counters jump straight to the final value.
 - No motion is required to understand a state change; labels and colours carry the same meaning.
 
-## 7. Performance
+## 9. Performance
 
 - Only `transform`, `opacity`, colour and `width` are animated.
 - No large blur or shadow animation.
@@ -67,16 +100,22 @@ Mobile mirrors the same values in `src/utils/motion.ts`.
 - Counters use one `requestAnimationFrame` loop per component and stop at the final value.
 - Panels do not remount background content.
 
-## 8. Verified
+## 10. Verified
 
 - Web type check, production build and tests pass.
 - Mobile type check and Android export pass.
 - Employee 360 and Leave Review panels open and close with the sheet animation.
+- Payroll step indicator reflects the real draft, approved and paid counts.
+- Payroll employee sheet opens with the shared slide timing.
+- Attendance date changes fade the summary without remounting the table.
+- Expense rows open the existing review dialog with a single click.
 - Command palette, tabs and dialogs use the new timing.
 - Reduced-motion CSS rule is present and counters check the media query.
+- Mobile haptics compile against Expo SDK 54 and are skipped under reduce motion.
 
-## 9. Limitations
+## 11. Limitations
 
 - Mobile motion uses core `Animated`, so shared element transitions between screens are not implemented.
-- No haptic feedback library is installed; meaningful actions currently rely on visual feedback.
+- Haptics are implemented for attendance, submissions, login and approvals, but not for every navigation tap.
 - Scroll-linked motion is not used.
+- Payroll progress reflects backend status only; no artificial progress animation exists.

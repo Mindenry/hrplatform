@@ -135,6 +135,8 @@
 - `web-dashboard.png`
 - `web-employees.png`
 - `web-payroll.png`
+- `web-payroll-steps.png`
+- `web-attendance.png`
 - `web-leave.png`
 - `mobile-home.jpg`
 - `mobile-leave.jpg`
