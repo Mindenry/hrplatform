@@ -141,4 +141,8 @@
 - `mobile-home.jpg`
 - `mobile-leave.jpg`
 - `mobile-leave-request.jpg`
+- `mobile-leave-form.png`
+- `mobile-leave-validation.png`
+- `mobile-approvals.png`
+- `mobile-approval-detail.png`
 - `mobile-attendance.jpg`

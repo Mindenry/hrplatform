@@ -112,10 +112,15 @@ Mobile mirrors the same values in `src/utils/motion.ts`.
 - Command palette, tabs and dialogs use the new timing.
 - Reduced-motion CSS rule is present and counters check the media query.
 - Mobile haptics compile against Expo SDK 54 and are skipped under reduce motion.
+- Android emulator run with the Metro bundle: login, home, leave form, approval list and approval detail all render with no `E ReactNativeJS` or fatal error.
+- Leave form validation shows the error dialog with the danger styling and fires the error haptic path.
+- Approval list shows only requests awaiting approval; the pending badge counts all four real pending items.
+- Approval detail uses the shared white header, canvas body and semantic success and danger action buttons.
 
 ## 11. Limitations
 
 - Mobile motion uses core `Animated`, so shared element transitions between screens are not implemented.
 - Haptics are implemented for attendance, submissions, login and approvals, but not for every navigation tap.
+- Haptic feel cannot be confirmed on an emulator; only module load and no-crash are verified.
 - Scroll-linked motion is not used.
 - Payroll progress reflects backend status only; no artificial progress animation exists.
