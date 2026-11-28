@@ -158,6 +158,7 @@ cd hrmobile && npx tsc --noEmit
 ## เอกสารและสัญญา
 
 - [INSTALL.md](./INSTALL.md) ติดตั้ง สำรองข้อมูล อัปเดต และแก้ปัญหา
+- [docs/design-system.md](./docs/design-system.md) สี ตัวอักษร คอมโพเนนต์ และหลักการใช้ทั้งเว็บและมือถือ
 - [LICENSE.md](./LICENSE.md) สัญญาอนุญาต Commercial Source License ฉบับแม่แบบ ควรให้ทนายตรวจก่อนใช้จริง
 - README ของแต่ละโปรเจกต์อยู่ในโฟลเดอร์นั้น
 
